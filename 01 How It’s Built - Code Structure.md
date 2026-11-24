@@ -32,7 +32,7 @@ Like buying a phone with Android already on it: the whole OS sits on my device, 
 **Installed vs switched on**
 - Installed: listed in `modules/.registry.ts`. The app is on the phone.
 - Switched on: in the tenant's list (`tenants.enabled_modules` + `tenant_modules`). The app is enabled for one profile. New tenants get this from tenant setup; existing ones need a hand-run script, e.g. `modules/staff-commissions/scripts/enable-module.sql`.
-- Only switched-on modules show in the nav. Plugins work the same way, with the `plugins` table as the switch.
+- Only switched-on modules show in the nav. Plugins work the same way, with the `plugins` table as the switch. Catch: for a plugin, the switch only hides its menus. Its API still answers, and its AI tools stay in Ask AI. In [[Questions to Ask]].
 
 **Which plugins pull in others?**
 Like apps that won't run without Google Play Services: a plugin only works if everything it `dependsOn` is switched on too.

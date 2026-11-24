@@ -40,14 +40,14 @@ Yes. A fork copies the blueprint, not the building. A new Risin database starts 
 `npm run db:migrate` by hand = step 1 only.
 
 **CLI upgrade or fork?**
-- **CLI = a builder who skips every room you've touched, without telling you.** It keeps your copy of every existing file in `modules/`, `apps/api/src/` and `apps/web/src/`, so FrameIO's fixes there never arrive. That includes new core migrations.
+- **CLI = a builder who skips every room you've touched, without telling you.** It keeps your copy of every existing file in `modules/`, `apps/api/src/` and `apps/web/src/`, so FrameIO's fixes to those files never arrive. New files do, but the list that loads migrations (`migrations/index.ts`) is one of the kept files, so new core migrations never run.
 - **Fork = a builder who stops at those rooms.** Git merges both sides and stops to ask where they overlap. More work, but nothing disappears quietly.
 
 Risin Eg.: Risin edited `tenant-provisioning.ts` to pin up its house rules ([[06 How Policies Apply - Write, Publish, Decide, Enforce|section 6]]). FrameIO also changed that file in the 12 commits Risin hadn't synced on 20 Nov. CLI: Risin keeps its copy and silently loses FrameIO's change. Fork: both changes, plus a conflict to fix if they overlap.
 So today the fork is safer. Its cost grows with every FrameIO file Risin edits, so those edits should stay few and small.
 
 **Why can Risin's 088 clash, but plugin versions can't?**
-Core migrations are one shared list. Each plugin has its own (oauth 1.0.0, 1.0.1…), like Django apps: `auth` has its 0001, 0002…, my app has its own. Risin's 088 is Risin's number in Frameio's list, so if Frameio ships its own 088, Risin's database sees "088 done" and skips it. Two contractors writing "job 88" in the same log. In [[Questions to Ask]].
+Core migrations are one shared list. Each plugin has its own (oauth 1.0.0, 1.0.1…), like Django apps: `auth` has its 0001, 0002…, my app has its own. Risin's 088 is Risin's number in Frameio's list, so if Frameio ships its own 088, Risin's database sees "088 done" and skips it, without a warning: the runner drops ticked jobs before its checksum check, so that check never runs. Two contractors writing "job 88" in the same log. In [[Questions to Ask]].
 
 **So what's the best plan, with things as they are?**
 In renovation terms: keep the builder who stops and asks, touch as few of the architect's rooms as possible, and log every job.

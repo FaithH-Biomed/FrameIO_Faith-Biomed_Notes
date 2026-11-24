@@ -21,7 +21,7 @@ Risin's additions inside FrameIO's part are the opening-day setup from section 6
 3. **Save:** the front desk books Aisha. Keycard (RBAC), then "are these real columns?", then house rules (Policy Studio), then the row is added, then the logbook and announcements.
 4. **Find:** the manager filters "pending" and searches "birthday". Search means "contains", on text-type columns only.
 5. **Saved view:** like a saved search on Shopee. It keeps the filters, sort and columns, not the results or the search text. Only I can see mine.
-6. **Status (workflow):** like parcel tracking: fixed stages, only allowed moves. Only `task.status` exists. Risin's booking status is just a column the Bookings page changes, like a status written on a whiteboard. Nothing stops someone writing a different one (a `PATCH` can change it directly).
+6. **Status (workflow):** like parcel tracking: fixed stages, only allowed moves. Only `task.status` exists, added by a migration; nothing else can add one. Risin's booking status is just a column the Bookings page changes, like a status written on a whiteboard. Nothing stops someone writing a different one (a `PATCH` can change it directly).
 
 
 ![[5-note.svg]]
